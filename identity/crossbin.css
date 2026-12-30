@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light;
+  --cb-paper: #fcf8ef;
+  --cb-ink: #0b1229;
+  --cb-core: #ff6900;
+  --cb-bg: var(--cb-paper);
+  --cb-fg: var(--cb-ink);
+  --cb-line: #cac9c4;
+  --cb-link: #006960;
+  --cb-warning: #a53d00;
+  --cb-error: #ac2336;
+  --cb-muted: #545d70;
+  --cb-clear: #006960;
+  --cb-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --cb-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --cb-unit: 4px;
+  --cb-radius: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --cb-bg: var(--cb-ink);
+    --cb-fg: var(--cb-paper);
+    --cb-line: #38435a;
+    --cb-link: #63dec9;
+    --cb-warning: #ff914c;
+    --cb-error: #ff919c;
+    --cb-muted: #adb8c9;
+    --cb-clear: #63dec9;
+  }
+}
