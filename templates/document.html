@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "contents.html" import contents %}
+{% block body %}
+  <div class="wrap with-aside">
+    <div class="aside">
+      <nav aria-label="Documentation">
+        <ul class="documents">
+{% for title, path in documents %}
+          <li><a href="{{ path }}"{% if path == page.path %} aria-current="page"{% endif %}>{{ title }}</a></li>
+{% endfor %}
+        </ul>
+      </nav>
+{% call contents("On this page") %}
+{% for id, heading in headings %}
+            <li><a href="#{{ id }}">{{ heading }}</a></li>
+{% endfor %}
+{% endcall %}
+    </div>
+    <main id="content" class="text">
+      <h1>{{ name }}</h1>
+{{ content }}
+      <p class="source">For Crossbin {{ version }}.{% if source %} This page is <a href="{{ repository }}/blob/v{{ version }}/{{ source }}">a file in its repository</a>.{% endif %}</p>
+    </main>
+  </div>
+{% endblock %}

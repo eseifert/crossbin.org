@@ -33,12 +33,49 @@ class Page:
     title: str
     description: str
     template: str
+    # The pages above it, each with its name and path.
+    above: list[tuple[str, str]] = field(default_factory=list)
     # What the template needs besides.
     more: dict = field(default_factory=dict)
 
 
+# Path, title for search engines, title on the page, description, and the file in
+# Crossbin's repository.
+DOCUMENTS = [
+    (
+        "/docs/guide/",
+        "Guide: check, compare and test releases",
+        "Guide",
+        "How to check a release before you publish it, compare it with the last one, let "
+        "GitHub or GitLab do both, and run Windows and macOS programs on Linux.",
+        "docs/guide.md",
+    ),
+    (
+        "/docs/reference/",
+        "Reference: commands, options and settings",
+        "Reference",
+        "All commands and options of Crossbin, what it reads, the settings in "
+        "crossbin.toml, the JSON output, the GitHub action and the container image.",
+        "docs/reference.md",
+    ),
+    (
+        "/docs/accuracy/",
+        "How far to trust the results",
+        "How far to trust the results",
+        "What Crossbin finds and what it cannot see, measured with releases that did not "
+        "start for their users, and with the Windows tests of ten projects in Wine.",
+        "docs/accuracy.md",
+    ),
+]
+DOCS = [("Get started", "/docs/")] + [(d[2], d[0]) for d in DOCUMENTS]
+
+
 def source(path: str) -> str:
     return (CROSSBIN / path).read_text()
+
+
+def document(text: str, path: str) -> markup.Document:
+    return markup.Document(text, path, VERSION)
 
 
 def section(text: str, heading: str) -> str:
@@ -62,6 +99,40 @@ def home() -> Page:
             "rules": {name: meaning for name, _, meaning in rule_table()},
         },
     )
+
+
+def documentation() -> list[Page]:
+    def page(path, title, name, description, content, file):
+        more = {
+            "name": name,
+            "content": Markup(content.html),
+            "headings": [(id, Markup(html)) for id, html in content.headings],
+            "documents": DOCS,
+            "source": file,
+        }
+        above = [("Docs", "/docs/")] if path != "/docs/" else []
+        return Page(path, title, description, "document.html", above, more)
+
+    text = (ROOT / "content/get-started.md").read_text()
+    for name, value in {
+        "version": VERSION,
+        "installing": section(source("README.md"), "Installing"),
+        "comparison": (ROOT / "examples/compare.txt").read_text().strip(),
+    }.items():
+        text = text.replace("{{ " + name + " }}", value)
+    first = page(
+        "/docs/",
+        "Get started: install Crossbin and check a release",
+        "Get started",
+        "Install Crossbin on Linux, macOS or Windows, check your first release, compare "
+        "it with the last one, and let GitHub or GitLab check every build.",
+        document(text, "README.md"),
+        None,
+    )
+    return [first] + [
+        page(path, title, name, description, document(source(file), file), file)
+        for path, title, name, description, file in DOCUMENTS
+    ]
 
 
 def rule_table() -> list[tuple[str, str, str]]:
@@ -110,7 +181,7 @@ def main():
         policy=security_policy(list(inline.values())),
     )
 
-    pages = [home()]
+    pages = [home(), *documentation()]
     for page in pages:
         html = environment.get_template(page.template).render(page=page, **page.more)
         file = PUBLIC / page.path.strip("/") / "index.html"

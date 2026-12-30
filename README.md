@@ -23,12 +23,15 @@ Then open <http://localhost:8000>.
 | Path | Content |
 |---|---|
 | `build.py` | builds the site into `public/` |
-| `markup.py` | turns code and the output of Crossbin into HTML |
+| `markup.py` | turns the Markdown of Crossbin's documentation into HTML |
 | `templates/` | the pages. The text of the home page is in `home.html` |
+| `content/get-started.md` | the first steps |
 | `examples/` | the comparison on the home page, and the script that made it |
 | `static/` | files that are published as they are |
 | `identity/` | logo and colours, and how to use them |
-| `crossbin/` | the released version of Crossbin, from which the site takes texts |
+| `crossbin/` | the released version of Crossbin, whose documentation the site shows |
+
+To change the guide, the reference or the text of a rule, change it in Crossbin's repository. It appears here with the next release.
 
 ## After a release of Crossbin
 

@@ -1,0 +1,13 @@
+{# A list of links beside the text. Small screens hide it behind its title. #}
+{% macro contents(title) %}
+      <nav aria-label="{{ title }}" class="contents">
+        <details>
+          <summary>{{ title }}</summary>
+          <ul>{{ caller() }}</ul>
+        </details>
+        <div>
+          <p>{{ title }}</p>
+          <ul>{{ caller() }}</ul>
+        </div>
+      </nav>
+{% endmacro %}
