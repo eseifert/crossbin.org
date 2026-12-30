@@ -13,10 +13,11 @@ git submodule update --init
 python3 -m venv .venv
 .venv/bin/pip install --require-hashes --requirement requirements.txt
 .venv/bin/python build.py
+.venv/bin/python check.py
 python3 -m http.server --directory public
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>. `check.py` finds broken links, missing descriptions, and everything that would be loaded from elsewhere.
 
 ## Where to find what
 
