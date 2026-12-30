@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "contents.html" import contents %}
+{% block body %}
+  <div class="wrap with-aside">
+    <div class="aside">
+{% call contents("Rules for " ~ system) %}
+{% for other, _, _ in group %}
+            <li><a href="/rules/{{ other }}/"{% if other == name %} aria-current="page"{% endif %}><code>{{ other }}</code></a></li>
+{% endfor %}
+{% endcall %}
+    </div>
+    <main id="content" class="text">
+      <nav aria-label="Breadcrumb" class="trail">
+        <ol>
+          <li><a href="/rules/">Rules</a></li>
+          <li><a href="/rules/#{{ system | lower }}">{{ system }}</a></li>
+          <li><a href="{{ page.path }}" aria-current="page"><code>{{ name }}</code></a></li>
+        </ol>
+      </nav>
+      <h1>{{ meaning }}</h1>
+{{ content }}
+      <h2>Check your files</h2>
+      <p><code>crossbin check</code> finds this problem without running the files. <a href="/docs/#install">Install Crossbin</a>, and give it your release:</p>
+      {{ code("crossbin check dist") }}
+      <p class="source">For Crossbin {{ version }}. <code>crossbin explain {{ name }}</code> prints this text in the terminal.</p>
+    </main>
+  </div>
+{% endblock %}

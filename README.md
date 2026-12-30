@@ -26,6 +26,7 @@ Then open <http://localhost:8000>.
 | `markup.py` | turns the Markdown of Crossbin's documentation into HTML |
 | `templates/` | the pages. The text of the home page is in `home.html` |
 | `content/get-started.md` | the first steps |
+| `content/rules.toml` | titles and descriptions of the rules for search engines |
 | `examples/` | the comparison on the home page, and the script that made it |
 | `static/` | files that are published as they are |
 | `identity/` | logo and colours, and how to use them |
@@ -41,7 +42,7 @@ git -C crossbin checkout vX.Y.Z
 examples/compare.sh PATH/TO/crossbin > examples/compare.txt
 ```
 
-`compare.sh` needs the published program of this version. Then build the site and look at it.
+`compare.sh` needs the published program of this version. Then build and check the site. This fails if a new rule has no title in `content/rules.toml` yet.
 
 ## Licence
 

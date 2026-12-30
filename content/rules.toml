@@ -1,0 +1,138 @@
+# What search engines show for the page of each rule. The title has the message that
+# people see and look for, if there is one. The page itself comes from Crossbin.
+
+[win-vc-runtime]
+title = "VCRUNTIME140.dll was not found: link or ship the runtime"
+description = "Programs that need vcruntime140.dll or msvcp140.dll do not start on a fresh Windows. How to build the runtime in with Rust, Visual C++, CMake and Meson."
+
+[win-debug-runtime]
+title = "vcruntime140d.dll or ucrtbased.dll is missing"
+description = "The file needs the debug version of a Visual C++ runtime, which exists only where Visual Studio is installed. Build it in release mode."
+
+[win-mingw-runtime]
+title = "libstdc++-6.dll was not found: link MinGW statically"
+description = "Programs built with MinGW may need libstdc++-6.dll, libgcc_s_seh-1.dll or libwinpthread-1.dll. How to link them statically with GCC, Clang, Go and Rust."
+
+[win-host-runtime]
+title = "A DLL that comes with Python, Java or PHP"
+description = "Why Crossbin only mentions a runtime DLL that Python, Java or PHP for Windows brings along for its extensions. There is nothing to do."
+
+[win-unknown-dll]
+title = "A DLL is neither in the package nor part of Windows"
+description = "The file needs a DLL that Windows does not have, as far as Crossbin knows. Ship it, unless something else installs it, such as a driver."
+
+[win-missing-function]
+title = "The procedure entry point could not be located"
+description = "Windows does not start the program, because a DLL in the package lacks a function. It mostly comes from another version. Copy all DLLs from the same place."
+
+[win-old-vc-runtime]
+title = "The msvcp140.dll in the package is older than the compiler"
+description = "Programs built with Visual C++ 14.40 or later that use std::mutex crash with an older msvcp140.dll. Ship the DLLs that come with your compiler."
+
+[win-wrong-architecture]
+title = "Error 0xc000007b: a DLL for another processor"
+description = "Windows stops with 0xc000007b if the DLL next to a program is for another processor, for example for 32-bit programs. Ship the DLL for the same one."
+
+[win-missing-assembly]
+title = "The side-by-side configuration is incorrect"
+description = "The manifest of the program names an assembly that is neither in the package nor part of Windows. Ship its directory, or remove it from the manifest."
+
+[win-old-common-controls]
+title = "TaskDialogIndirect or ordinal 345 could not be located"
+description = "The program needs version 6 of comctl32.dll, but its manifest does not ask for it. The lines to add, for Visual C++, MinGW and Rust."
+
+[win-missing-qt-plugin]
+title = "No Qt platform plugin could be initialized: qwindows.dll"
+description = "The package has the DLLs of Qt, but not the plugin platforms\\qwindows.dll that every Qt program needs on Windows. windeployqt copies it."
+
+[win-api-too-new]
+title = "The program uses functions of a newer Windows"
+description = "If Windows lacks one of the functions that a program imports, it does not start the program at all. Support only newer versions, or use GetProcAddress."
+
+[win-subsystem-version]
+title = "The program asks for a newer version of Windows"
+description = "The file itself says that it needs a newer Windows, so older ones refuse to start it. Lower the version with the option /SUBSYSTEM of the linker."
+
+[mac-min-version]
+title = "MACOSX_DEPLOYMENT_TARGET: the program needs a newer macOS"
+description = "Compilers take the macOS version of the SDK if nobody tells them another. How to set the oldest version you support with CMake, Clang and other tools."
+
+[mac-api-too-new]
+title = "Symbol not found: libc++ of an older macOS"
+description = "std::filesystem, std::to_chars, std::pmr and std::from_chars need certain versions of macOS. On older ones, the program stops with “Symbol not found”."
+
+[mac-no-version]
+title = "The file does not say which version of macOS it needs"
+description = "A Mach-O file without a minimum version of macOS. Pass -platform_version or -macosx_version_min to the linker."
+
+[mac-foreign-dylib]
+title = "Library not loaded: /opt/homebrew on other Macs"
+description = "The program needs a dylib from Homebrew that other Macs do not have. Link it statically, or ship it and change the path with install_name_tool."
+
+[mac-missing-dylib]
+title = "Library not loaded: @rpath library is not in the package"
+description = "The file expects a dylib inside the package through @rpath, @loader_path or @executable_path, but it is not there. Ship it, and add the right rpath."
+
+[mac-broken-signature]
+title = "Code Signature Invalid: the file changed after signing"
+description = "Macs with Apple silicon stop programs whose signature does not fit any more, for example after a changed path. Sign the file after the last change."
+
+[mac-duplicate-rpath]
+title = "duplicate LC_RPATH on macOS 15 and later"
+description = "macOS 15 and later refuse files that have the same rpath twice and were built with a new SDK. How to remove one of them with install_name_tool."
+
+[mac-missing-symbol]
+title = "Symbol not found: a library from another version"
+description = "macOS stops the program, because a library in the package lacks something that it uses. Copy all libraries from the installation that you build with."
+
+[mac-missing-qt-plugin]
+title = "Qt on macOS: libqcocoa.dylib is missing"
+description = "The package has the libraries of Qt, but not the plugin libqcocoa.dylib that every Qt program needs on macOS. macdeployqt copies it into the app."
+
+[mac-unsigned]
+title = "Unsigned arm64 code does not run on Apple silicon"
+description = "Macs with Apple silicon refuse arm64 code without a signature. One without a certificate is enough: codesign -s - on macOS, or rcodesign on Linux."
+
+[linux-glibc-too-new]
+title = "version GLIBC_2.34 not found: build for an older glibc"
+description = "Programs built on a new Linux do not start on older ones. Which distribution has which glibc, and how to build for old ones with C, C++, Rust, Go and Python."
+
+[linux-libstdcxx-too-new]
+title = "version GLIBCXX_3.4.30 not found: link libstdc++"
+description = "The program needs a newer libstdc++.so.6 than older distributions have. Link the C++ library into the file with -static-libstdc++, or ship it."
+
+[linux-wrong-library]
+title = "version not found: a library from another build"
+description = "Linux refuses to start the program, because the library in the package lacks a version that it needs. Copy all libraries from the system you build on."
+
+[linux-missing-library]
+title = "cannot open shared object file: a library is missing"
+description = "The program needs a library that not every distribution has under this name, such as libssl.so.1.1. Link it statically, or ship it with an rpath to $ORIGIN."
+
+[linux-foreign-library]
+title = "A library is needed by its path on the build computer"
+description = "The file names a library with its whole path, such as /home/me/build/libfoo.so, because it has no soname. Build it with -Wl,-soname, or link with -L and -l."
+
+[linux-foreign-interpreter]
+title = "No such file or directory, although the program exists"
+description = "Programs built with Nix, Guix or Conda name a loader that other computers do not have. Use the compiler of a usual distribution, or patchelf."
+
+[linux-needs-musl]
+title = "A program for musl does not start with glibc"
+description = "Files built for Alpine Linux need musl, which most distributions do not have. Link the program statically, or write musl into the name of the package."
+
+[linux-needs-fuse2]
+title = "AppImages require FUSE to run: libfuse.so.2 is missing"
+description = "New distributions such as Ubuntu since 22.04 no longer install libfuse2. Build the AppImage with the new runtime, which needs no library."
+
+[linux-executable-stack]
+title = "cannot enable executable stack: glibc 2.41 and later"
+description = "New versions of glibc refuse to load libraries that ask for an executable stack. Mostly a line in a file in assembly language is missing. How to fix it."
+
+[linux-page-size]
+title = "ARM programs and memory pages of 16 or 64 KiB"
+description = "Programs linked for pages of 4 KiB do not start on a Raspberry Pi 5, Asahi Linux or RHEL 8 for ARM. Link them with -Wl,-z,max-page-size=65536."
+
+[linux-missing-qt-plugin]
+title = "No Qt platform plugin could be initialized: libqxcb.so"
+description = "The package has the libraries of Qt, but neither libqxcb.so nor libqwayland.so, one of which every Qt program needs on Linux. How to add them."

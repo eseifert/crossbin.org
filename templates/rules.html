@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+  <main id="content" class="wrap">
+    <div class="text">
+      <h1>Rules</h1>
+      <p>These are the {{ count }} problems that <code>crossbin check</code> finds in programs, libraries and packages. Each page explains the cause and how to solve it. <code>crossbin explain RULE</code> prints the same in the terminal.</p>
+{{ intro }}
+    </div>
+{% for system, group in groups.items() %}
+    <section class="rules" aria-labelledby="{{ system | lower }}">
+      <h2 id="{{ system | lower }}">{{ system }}</h2>
+      <ul>
+{% for name, severities, meaning in group %}
+        <li>
+          <a href="/rules/{{ name }}/"><code>{{ name }}</code></a>
+          <div>{{ meaning }}</div>
+          <div class="severities">{% for severity in severities %}<span class="severity {{ severity }}">{{ severity }}</span>{{ " " }}{% endfor %}</div>
+        </li>
+{% endfor %}
+      </ul>
+    </section>
+{% endfor %}
+  </main>
+{% endblock %}

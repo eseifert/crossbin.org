@@ -25,6 +25,7 @@ SITE = "https://crossbin.org"
 VERSION = tomllib.loads((CROSSBIN / "Cargo.toml").read_text())["workspace"]["package"][
     "version"
 ]
+SYSTEMS = {"win": "Windows", "mac": "macOS", "linux": "Linux"}
 
 
 @dataclass
@@ -144,6 +145,50 @@ def rule_table() -> list[tuple[str, str, str]]:
     )
 
 
+def rules() -> list[Page]:
+    file = "crates/crossbin-check/RULES.md"
+    text = source(file)
+    texts = tomllib.loads((ROOT / "content/rules.toml").read_text())
+    groups = {system: [] for system in SYSTEMS.values()}
+    pages = []
+    for name, severities, meaning in rule_table():
+        system = SYSTEMS[name.split("-")[0]]
+        # The reference says "any" for a rule that can have all of them.
+        severities = severities.replace("any", "error, warning, info").split(", ")
+        groups[system].append((name, severities, Markup(document(meaning, file).html)))
+        more = {
+            "name": name,
+            "meaning": meaning.replace("`", ""),
+            "system": system,
+            "content": Markup(document(section(text, f"`{name}`"), file).html),
+            "group": groups[system],
+        }
+        pages.append(
+            Page(
+                f"/rules/{name}/",
+                texts[name]["title"],
+                texts[name]["description"],
+                "rule.html",
+                [("Rules", "/rules/")],
+                more,
+            )
+        )
+    intro = text.split("\n## ")[0].split("\n\n", 2)[2]
+    index = Page(
+        "/rules/",
+        f"The {len(pages)} compatibility problems that Crossbin finds",
+        "Why programs do not start on other computers: missing DLLs and dylibs, a newer "
+        "glibc or macOS than the user has, broken signatures. With the fix for each.",
+        "rules.html",
+        more={
+            "intro": Markup(document(intro, file).html),
+            "groups": groups,
+            "count": len(pages),
+        },
+    )
+    return [index] + pages
+
+
 def security_policy(scripts: list[str]) -> str:
     """Browsers then refuse everything that does not come from this site."""
     hashes = [
@@ -181,7 +226,7 @@ def main():
         policy=security_policy(list(inline.values())),
     )
 
-    pages = [home(), *documentation()]
+    pages = [home(), *documentation(), *rules()]
     for page in pages:
         html = environment.get_template(page.template).render(page=page, **page.more)
         file = PUBLIC / page.path.strip("/") / "index.html"
