@@ -6,6 +6,7 @@
 
 import base64
 import hashlib
+import json
 import re
 import shutil
 import tomllib
@@ -189,6 +190,40 @@ def rules() -> list[Page]:
     return [index] + pages
 
 
+def structured_data(page: Page) -> str:
+    """Tells search engines what a page is, as JSON-LD."""
+    if page.path == "/":
+        data = {
+            "@type": "SoftwareApplication",
+            "name": "Crossbin",
+            "url": SITE + "/",
+            "description": page.description,
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "softwareVersion": VERSION,
+            "license": "https://www.mozilla.org/MPL/2.0/",
+            "downloadUrl": f"{markup.REPOSITORY}/releases",
+            "sameAs": markup.REPOSITORY,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        }
+    else:
+        trail = [("Crossbin", "/"), *page.above, (page.title, page.path)]
+        data = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": position,
+                    "name": name,
+                    "item": SITE + path,
+                }
+                for position, (name, path) in enumerate(trail, 1)
+            ],
+        }
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False)
+    return text.replace("<", "\\u003c")
+
+
 def security_policy(scripts: list[str]) -> str:
     """Browsers then refuse everything that does not come from this site."""
     hashes = [
@@ -228,14 +263,22 @@ def main():
 
     pages = [home(), *documentation(), *rules()]
     for page in pages:
-        html = environment.get_template(page.template).render(page=page, **page.more)
+        html = environment.get_template(page.template).render(
+            page=page, data=Markup(structured_data(page)), **page.more
+        )
         file = PUBLIC / page.path.strip("/") / "index.html"
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(html + "\n")
     missing = Page("/404.html", "Page not found", "", "404.html")
-    html = environment.get_template(missing.template).render(page=missing)
+    html = environment.get_template(missing.template).render(page=missing, data=None)
     (PUBLIC / "404.html").write_text(html + "\n")
 
+    addresses = "".join(f"<url><loc>{SITE}{p.path}</loc></url>\n" for p in pages)
+    (PUBLIC / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{addresses}</urlset>\n"
+    )
     print(f"{len(pages)} pages in {PUBLIC}")
 
 

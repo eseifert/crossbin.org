@@ -7,6 +7,7 @@
   <title>{{ page.title }}{% if page.path != "/" %} | Crossbin{% endif %}</title>
 {% if page.description %}
   <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ site }}{{ page.path }}">
 {% else %}
   <meta name="robots" content="noindex">
 {% endif %}
@@ -20,6 +21,20 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% if data %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crossbin">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ site }}{{ page.path }}">
+  <meta property="og:image" content="{{ site }}/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crossbin: catch broken releases before your users do.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{ data }}</script>
+{% endif %}
   <script type="speculationrules">{{ inline["speculation.json"] }}</script>
   <script type="module" src="/theme.js"></script>
 </head>

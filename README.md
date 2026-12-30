@@ -29,6 +29,7 @@ Then open <http://localhost:8000>.
 | `content/rules.toml` | titles and descriptions of the rules for search engines |
 | `examples/` | the comparison on the home page, and the script that made it |
 | `static/` | files that are published as they are |
+| `images/` | the sources of the pictures in `static/` |
 | `identity/` | logo and colours, and how to use them |
 | `crossbin/` | the released version of Crossbin, whose documentation the site shows |
 
@@ -43,6 +44,15 @@ examples/compare.sh PATH/TO/crossbin > examples/compare.txt
 ```
 
 `compare.sh` needs the published program of this version. Then build and check the site. This fails if a new rule has no title in `content/rules.toml` yet.
+
+## Pictures
+
+[rsvg-convert](https://gitlab.gnome.org/GNOME/librsvg) draws them. For the first one, IBM Plex Sans has to be installed:
+
+```sh
+rsvg-convert images/preview.svg -o static/preview.png
+rsvg-convert -w 180 images/touch-icon.svg -o static/apple-touch-icon.png
+```
 
 ## Licence
 
