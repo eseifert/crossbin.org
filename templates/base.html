@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="{{ policy }}">
+  <title>{{ page.title }}{% if page.path != "/" %} | Crossbin{% endif %}</title>
+{% if page.description %}
+  <meta name="description" content="{{ page.description }}">
+{% else %}
+  <meta name="robots" content="noindex">
+{% endif %}
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <link rel="preload" href="/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="speculationrules">{{ inline["speculation.json"] }}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Crossbin, home page">
+        {% include "logo.svg" %}
+      </a>
+      <nav aria-label="Main">
+        <ul>
+{% for name, path in [("Docs", "/docs/"), ("Rules", "/rules/")] %}
+          <li><a href="{{ path }}"{% if page.path == path %} aria-current="page"{% elif page.path.startswith(path) %} aria-current="true"{% endif %}>{{ name }}</a></li>
+{% endfor %}
+          <li><a href="{{ repository }}">GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+{% block body %}{% endblock %}
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="{{ repository }}/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="{{ repository }}/issues">Report a problem</a></li>
+        <li><a href="{{ repository }}/blob/main/CONTRIBUTING.md">Contribute</a></li>
+      </ul>
+      <p>© 2026 Erich Seifert. Crossbin and this website are free software under the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>.</p>
+      <p>This website uses no cookies and no analytics, and loads nothing from other servers.</p>
+    </div>
+  </footer>
+</body>
+</html>
