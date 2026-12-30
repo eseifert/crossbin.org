@@ -1,0 +1,5 @@
+$ crossbin compare old new
+new: 1 file got worse since old
+  error: needs glibc 2.34, up from 2.28 (linux-glibc-too-new)
+    in mytool-linux-x64.tar.gz/mytool
+  assumed: may need up to glibc 2.28 (--min-glibc)

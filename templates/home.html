@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% macro message(text, rule) %}
+        <li>
+          <p class="message">{{ text }}</p>
+          <a href="/rules/{{ rule }}/">{{ rules[rule] | replace("`", "") }}</a>
+        </li>
+{% endmacro %}
+{% block body %}
+  <main id="content">
+    <section class="wrap hero split">
+      <div>
+        <h1>Catch broken releases before your users do.</h1>
+        <p class="lead">Crossbin checks Windows, macOS and Linux release packages for compatibility problems before you ship.</p>
+        <p><a class="button" href="/docs/">Get started <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></p>
+      </div>
+      <figure>
+        {{ example }}
+        <figcaption>The new release no longer starts on Ubuntu 20.04 and Debian 11, which have glibc 2.31. Building it on a newer distribution is enough for that. Nothing in the project has to change.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <h2>It worked on the build machine</h2>
+      <p class="lead">The computer that builds your program has everything that the program needs. The computers of your users do not. They see messages like these, and each leads to the cause and the fix.</p>
+      <div class="systems">
+        <div>
+          <h3>Windows</h3>
+          <ul>
+{{ message("VCRUNTIME140.dll was not found", "win-vc-runtime") }}
+{{ message("The procedure entry point could not be located", "win-missing-function") }}
+{{ message("The side-by-side configuration is incorrect", "win-missing-assembly") }}
+          </ul>
+        </div>
+        <div>
+          <h3>macOS</h3>
+          <ul>
+{{ message("Library not loaded: /opt/homebrew/…", "mac-foreign-dylib") }}
+{{ message("Symbol not found", "mac-api-too-new") }}
+{{ message("Code Signature Invalid", "mac-broken-signature") }}
+          </ul>
+        </div>
+        <div>
+          <h3>Linux</h3>
+          <ul>
+{{ message("version `GLIBC_2.34' not found", "linux-glibc-too-new") }}
+{{ message("cannot open shared object file", "linux-missing-library") }}
+{{ message("No such file or directory", "linux-foreign-interpreter") }}
+          </ul>
+        </div>
+      </div>
+      <p><a href="/rules/">All {{ rules | length }} problems that Crossbin finds</a></p>
+    </section>
+
+    <section class="wrap">
+      <h2>Check every release</h2>
+      <p class="lead">Crossbin reads finished files and does not run them. So one computer can check the files for all three systems, whatever language they were written in.</p>
+      <div class="split step">
+        <div>
+          <h3>Check the files</h3>
+          <p>Point it at the directory that you want to publish. It also looks into packages such as <code>.zip</code>, <code>.whl</code>, <code>.gem</code>, <code>.deb</code>, <code>.rpm</code>, <code>.msi</code> and <code>.AppImage</code>. Many problems come with the setting that solves them.</p>
+        </div>
+        {{ code("crossbin check dist") }}
+      </div>
+      <div class="split step">
+        <div>
+          <h3>Compare with the last release</h3>
+          <p>A new compiler or a new image in the CI can raise what your files need. Crossbin tells what got worse.</p>
+        </div>
+        {{ code("gh release download --pattern '*' --dir last-release\ncrossbin compare last-release dist") }}
+      </div>
+      <div class="split step">
+        <div>
+          <h3>Let the CI do it</h3>
+          <p>There is an action for GitHub and a template for GitLab. The job fails if a file will not start on one of the systems that you support. <a href="/docs/guide/#let-github-or-gitlab-check-every-build">Set up your CI</a></p>
+        </div>
+        {{ code("- uses: eseifert/crossbin@v" ~ version ~ "\n  with:\n    path: dist") }}
+      </div>
+      <div class="split step">
+        <div>
+          <h3>Run Windows tests on Linux</h3>
+          <p>Crossbin also runs Windows programs through Wine, like Linux programs, with their output and exit code. Cargo, Go, CTest and Meson can use it for your tests. <a href="/docs/guide/#run-your-tests-as-windows-programs">Set up your tests</a></p>
+        </div>
+        {{ code("crossbin run mytool.exe --version") }}
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>It says what it does not know</h2>
+      <div class="split">
+        <div>
+          <p>We tried Crossbin on 31 releases that had not started for their users. It reports the problem in 23 of them. A clean report is no proof that a program works, so test on the real systems, too.</p>
+          <p><a href="/docs/accuracy/">How far to trust the results</a></p>
+        </div>
+        <dl class="kinds">
+          <dt><span class="severity error">error</span></dt>
+          <dd>The file will not start on at least one of the systems that you support.</dd>
+          <dt><span class="severity warning">warning</span></dt>
+          <dd>It may not start, but the file alone cannot settle it.</dd>
+          <dt><span class="severity unchecked">not checked</span></dt>
+          <dd>Crossbin could not find this out. It always tells you, so that a clean report hides nothing.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Install it</h2>
+      <div class="split">
+        <div>
+          <p>Crossbin is a single program, and free software. On Linux, this command puts it into <code>~/.local/bin</code>.</p>
+          <p><a href="/docs/#install">Install it on macOS or Windows</a>, or with Cargo or Nix.</p>
+        </div>
+        {{ code(install) }}
+      </div>
+    </section>
+  </main>
+{% endblock %}

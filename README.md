@@ -6,7 +6,7 @@ The site is made of static files, and loads nothing from other servers.
 
 ## Preview locally
 
-You need Python 3.12 or newer. The first line gets Crossbin, which is a submodule:
+You need Python 3.12 or newer. The first line gets Crossbin's documentation, which is a submodule:
 
 ```sh
 git submodule update --init
@@ -23,8 +23,9 @@ Then open <http://localhost:8000>.
 | Path | Content |
 |---|---|
 | `build.py` | builds the site into `public/` |
-| `markup.py` | turns texts of Crossbin into HTML |
-| `templates/` | the pages. |
+| `markup.py` | turns code and the output of Crossbin into HTML |
+| `templates/` | the pages. The text of the home page is in `home.html` |
+| `examples/` | the comparison on the home page, and the script that made it |
 | `static/` | files that are published as they are |
 | `identity/` | logo and colours, and how to use them |
 | `crossbin/` | the released version of Crossbin, from which the site takes texts |
@@ -34,9 +35,10 @@ Then open <http://localhost:8000>.
 ```sh
 git -C crossbin fetch --tags
 git -C crossbin checkout vX.Y.Z
+examples/compare.sh PATH/TO/crossbin > examples/compare.txt
 ```
 
-Then build the site and look at it.
+`compare.sh` needs the published program of this version. Then build the site and look at it.
 
 ## Licence
 

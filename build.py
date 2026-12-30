@@ -6,6 +6,7 @@
 
 import base64
 import hashlib
+import re
 import shutil
 import tomllib
 from dataclasses import dataclass, field
@@ -34,6 +35,42 @@ class Page:
     template: str
     # What the template needs besides.
     more: dict = field(default_factory=dict)
+
+
+def source(path: str) -> str:
+    return (CROSSBIN / path).read_text()
+
+
+def section(text: str, heading: str) -> str:
+    """The part of a Markdown file below this heading."""
+    return text.split(f"\n## {heading}\n")[1].split("\n## ")[0].strip()
+
+
+def home() -> Page:
+    installing = section(source("README.md"), "Installing")
+    example = (ROOT / "examples/compare.txt").read_text()
+    return Page(
+        "/",
+        "Crossbin: check releases for Windows, macOS and Linux",
+        "Crossbin checks Windows, macOS and Linux release packages for compatibility "
+        "problems before you ship: missing DLLs, a glibc that is too new, unsigned code.",
+        "home.html",
+        more={
+            "example": Markup(markup.code(example, "console")),
+            # The first command there is the one for Linux.
+            "install": installing.split("```sh\n")[1].split("```")[0],
+            "rules": {name: meaning for name, _, meaning in rule_table()},
+        },
+    )
+
+
+def rule_table() -> list[tuple[str, str, str]]:
+    """Name, severities and meaning of each rule, from the table in the reference."""
+    return re.findall(
+        r"^\| \[`([\w-]+)`\]\(\S+\) \| ([^|]+) \| (.+) \|$",
+        section(source("docs/reference.md"), "Rules"),
+        re.MULTILINE,
+    )
 
 
 def security_policy(scripts: list[str]) -> str:
@@ -69,10 +106,11 @@ def main():
         version=VERSION,
         repository=markup.REPOSITORY,
         inline=inline,
+        code=lambda text: Markup(markup.code(text)),
         policy=security_policy(list(inline.values())),
     )
 
-    pages = []
+    pages = [home()]
     for page in pages:
         html = environment.get_template(page.template).render(page=page, **page.more)
         file = PUBLIC / page.path.strip("/") / "index.html"
