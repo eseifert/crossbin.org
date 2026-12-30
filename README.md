@@ -2,7 +2,7 @@
 
 The source of <https://crossbin.org>, the website of [Crossbin](https://github.com/eseifert/crossbin).
 
-The site is made of static files, and loads nothing from other servers.
+The site is made of static files, and loads nothing from other servers. The only script is for the button that switches between light and dark. Without it, the site follows the system.
 
 ## Preview locally
 

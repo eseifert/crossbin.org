@@ -308,6 +308,68 @@ pre {
   }
 }
 
+/* The button for the theme */
+
+.theme {
+  position: relative;
+
+  & button {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cb-radius);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+  & svg {
+    inline-size: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & [data-theme="system"] svg:not(.system),
+  & [data-theme="light"] svg:not(.light),
+  & [data-theme="dark"] svg:not(.dark) {
+    display: none;
+  }
+  & .tip {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    z-index: 1;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    background: var(--cb-bg);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  & button:not(:hover, :focus-visible) .tip {
+    display: none;
+  }
+}
+
+/* For screen readers only */
+.unseen {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Home page */
 
 .split {
@@ -486,6 +548,7 @@ main.wrap {
 
 @media print {
   .site-header nav,
+  .theme,
   .skip,
   .site-footer {
     display: none;

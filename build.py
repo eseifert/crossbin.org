@@ -99,7 +99,7 @@ def main():
     )
     inline = {
         name: Markup((ROOT / "templates" / name).read_text().strip())
-        for name in ("speculation.json",)
+        for name in ("scheme.js", "speculation.json")
     }
     environment.globals.update(
         site=SITE,

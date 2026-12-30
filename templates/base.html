@@ -11,6 +11,7 @@
   <meta name="robots" content="noindex">
 {% endif %}
   <meta name="color-scheme" content="light dark">
+  <script>{{ inline["scheme.js"] }}</script>
   <meta name="text-scale" content="scale">
   <link rel="preload" href="/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,6 +19,7 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script type="speculationrules">{{ inline["speculation.json"] }}</script>
+  <script type="module" src="/theme.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -34,6 +36,15 @@
           <li><a href="{{ repository }}">GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li>
         </ul>
       </nav>
+      <div class="theme">
+        <button type="button" id="theme" hidden>
+          <svg class="system" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>
+          <svg class="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <svg class="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+          <span class="tip" aria-hidden="true"></span>
+        </button>
+        <span class="unseen" role="status"></span>
+      </div>
     </div>
   </header>
 {% block body %}{% endblock %}
@@ -45,7 +56,7 @@
         <li><a href="{{ repository }}/blob/main/CONTRIBUTING.md">Contribute</a></li>
       </ul>
       <p>© 2026 Erich Seifert. Crossbin and this website are free software under the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>.</p>
-      <p>This website uses no cookies and no analytics, and loads nothing from other servers.</p>
+      <p>This website uses no cookies and no analytics, and loads nothing from other servers. Only your browser stores whether you want it light or dark.</p>
     </div>
   </footer>
 </body>
