@@ -1,0 +1,4 @@
+[submodule "crossbin"]
+	path = crossbin
+	url = https://github.com/eseifert/crossbin.git
+	shallow = true
