@@ -55,6 +55,10 @@ rsvg-convert images/preview.svg -o static/preview.png
 rsvg-convert -w 180 images/touch-icon.svg -o static/apple-touch-icon.png
 ```
 
+## Publishing
+
+Every push to `main` builds and checks the site, and publishes it on GitHub Pages.
+
 ## Licence
 
 The website is under the [Mozilla Public License 2.0](LICENSE), like Crossbin and its documentation.
