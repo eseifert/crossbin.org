@@ -41,6 +41,10 @@ description = "The manifest of the program names an assembly that is neither in 
 title = "TaskDialogIndirect or ordinal 345 could not be located"
 description = "The program needs version 6 of comctl32.dll, but its manifest does not ask for it. The lines to add, for Visual C++, MinGW and Rust."
 
+[win-misleading-name]
+title = "The name says ARM64, but the program is for x86-64"
+description = "A Windows package whose name promises another processor than its programs are for. How this happens in a build, and which names Crossbin knows."
+
 [win-missing-qt-plugin]
 title = "No Qt platform plugin could be initialized: qwindows.dll"
 description = "The package has the DLLs of Qt, but not the plugin platforms\\qwindows.dll that every Qt program needs on Windows. windeployqt copies it."
@@ -58,12 +62,16 @@ title = "MACOSX_DEPLOYMENT_TARGET: the program needs a newer macOS"
 description = "Compilers take the macOS version of the SDK if nobody tells them another. How to set the oldest version you support with CMake, Clang and other tools."
 
 [mac-api-too-new]
-title = "Symbol not found: libc++ of an older macOS"
-description = "std::filesystem, std::to_chars, std::pmr and std::from_chars need certain versions of macOS. On older ones, the program stops with “Symbol not found”."
+title = "Symbol not found: libc++ or Swift of an older macOS"
+description = "std::filesystem, std::pmr and libraries such as libswiftCompatibilitySpan.dylib need certain versions of macOS. Older ones do not start the program."
 
 [mac-no-version]
 title = "The file does not say which version of macOS it needs"
 description = "A Mach-O file without a minimum version of macOS. Pass -platform_version or -macosx_version_min to the linker."
+
+[mac-misleading-name]
+title = "Bad CPU type in executable: the wrong Mac program"
+description = "The name promises a program for Intel, but it is for Apple silicon, or the other way round. Name the target when you build, as macos-latest is an ARM Mac."
 
 [mac-foreign-dylib]
 title = "Library not loaded: /opt/homebrew on other Macs"
@@ -77,6 +85,14 @@ description = "The file expects a dylib inside the package through @rpath, @load
 title = "Code Signature Invalid: the file changed after signing"
 description = "Macs with Apple silicon stop programs whose signature does not fit any more, for example after a changed path. Sign the file after the last change."
 
+[mac-unsealed-app]
+title = "The app is damaged and can’t be opened"
+description = "macOS says so after a download if only the program is signed, but not the app around it. Signing the whole app helps, even without a certificate."
+
+[mac-library-validation]
+title = "Library not loaded: different Team IDs"
+description = "A program with the hardened runtime may only load libraries that the same team has signed. Sign all of them alike, or add an entitlement."
+
 [mac-duplicate-rpath]
 title = "duplicate LC_RPATH on macOS 15 and later"
 description = "macOS 15 and later refuse files that have the same rpath twice and were built with a new SDK. How to remove one of them with install_name_tool."
@@ -88,6 +104,10 @@ description = "macOS stops the program, because a library in the package lacks s
 [mac-missing-qt-plugin]
 title = "Qt on macOS: libqcocoa.dylib is missing"
 description = "The package has the libraries of Qt, but not the plugin libqcocoa.dylib that every Qt program needs on macOS. macdeployqt copies it into the app."
+
+[mac-not-executable]
+title = "The Mac app does not open: Permission denied"
+description = "The package does not mark the program as executable, so macOS cannot start it. The mark often gets lost in GitHub Actions or on Windows."
 
 [mac-unsigned]
 title = "Unsigned arm64 code does not run on Apple silicon"
@@ -105,6 +125,10 @@ description = "The program needs a newer libstdc++.so.6 than older distributions
 title = "version not found: a library from another build"
 description = "Linux refuses to start the program, because the library in the package lacks a version that it needs. Copy all libraries from the system you build on."
 
+[linux-cpu-too-new]
+title = "CPU ISA level is lower than required"
+description = "Programs built on Ubuntu 26.04, which is ubuntu-latest on GitHub, need a processor with AVX2. Build on ubuntu-24.04, or check your compiler flags."
+
 [linux-missing-library]
 title = "cannot open shared object file: a library is missing"
 description = "The program needs a library that not every distribution has under this name, such as libssl.so.1.1. Link it statically, or ship it with an rpath to $ORIGIN."
@@ -116,6 +140,14 @@ description = "The file names a library with its whole path, such as /home/me/bu
 [linux-foreign-interpreter]
 title = "No such file or directory, although the program exists"
 description = "Programs built with Nix, Guix or Conda name a loader that other computers do not have. Use the compiler of a usual distribution, or patchelf."
+
+[linux-not-executable]
+title = "Permission denied after unpacking a download"
+description = "The program in the package is not marked as executable. GitHub’s upload-artifact and most tools on Windows lose this mark. How to keep it."
+
+[linux-misleading-name]
+title = "Exec format error: a program for another processor"
+description = "The package says arm64, but the program in it is for x86-64, or the other way round. Name the target when you build, and pack the right files."
 
 [linux-needs-musl]
 title = "A program for musl does not start with glibc"
