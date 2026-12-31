@@ -88,6 +88,9 @@ def section(text: str, heading: str) -> str:
 def home() -> Page:
     installing = section(source("README.md"), "Installing")
     example = (ROOT / "examples/compare.txt").read_text()
+    found, tried = re.search(
+        r"in (\d+) of these (\d+) releases", source("docs/accuracy.md")
+    ).groups()
     return Page(
         "/",
         "Crossbin: check releases for Windows, macOS and Linux",
@@ -99,6 +102,8 @@ def home() -> Page:
             # The first command there is the one for Linux.
             "install": installing.split("```sh\n")[1].split("```")[0],
             "rules": {name: meaning for name, _, meaning in rule_table()},
+            "found": found,
+            "tried": tried,
         },
     )
 

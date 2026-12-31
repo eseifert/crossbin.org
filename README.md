@@ -46,6 +46,8 @@ examples/compare.sh PATH/TO/crossbin > examples/compare.txt
 
 `compare.sh` needs the published program of this version. Then build and check the site. This fails if a new rule has no title in `content/rules.toml` yet.
 
+The documentation changes by itself, but the site has its own text, too. Read the changelog, and see whether `templates/home.html`, `content/get-started.md` and the descriptions in `content/rules.toml` still fit: messages that people see, kinds of packages, and what a rule finds.
+
 ## Pictures
 
 [rsvg-convert](https://gitlab.gnome.org/GNOME/librsvg) draws them. For the first one, IBM Plex Sans has to be installed:
