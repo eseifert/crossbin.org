@@ -29,6 +29,7 @@
 {{ message("VCRUNTIME140.dll was not found", "win-vc-runtime") }}
 {{ message("The procedure entry point could not be located", "win-missing-function") }}
 {{ message("The side-by-side configuration is incorrect", "win-missing-assembly") }}
+{{ message("Unable to start correctly (0xc000007b)", "win-wrong-architecture") }}
           </ul>
         </div>
         <div>
@@ -37,6 +38,7 @@
 {{ message("Library not loaded: /opt/homebrew/…", "mac-foreign-dylib") }}
 {{ message("Symbol not found", "mac-api-too-new") }}
 {{ message("Code Signature Invalid", "mac-broken-signature") }}
+{{ message("“MyApp” is damaged and can’t be opened", "mac-unsealed-app") }}
           </ul>
         </div>
         <div>
@@ -45,6 +47,7 @@
 {{ message("version `GLIBC_2.34' not found", "linux-glibc-too-new") }}
 {{ message("cannot open shared object file", "linux-missing-library") }}
 {{ message("No such file or directory", "linux-foreign-interpreter") }}
+{{ message("CPU ISA level is lower than required", "linux-cpu-too-new") }}
           </ul>
         </div>
       </div>
@@ -57,7 +60,7 @@
       <div class="split step">
         <div>
           <h3>Check the files</h3>
-          <p>Point it at the directory that you want to publish. It also looks into packages such as <code>.zip</code>, <code>.whl</code>, <code>.gem</code>, <code>.deb</code>, <code>.rpm</code>, <code>.msi</code> and <code>.AppImage</code>. Many problems come with the setting that solves them.</p>
+          <p>Point it at the directory that you want to publish. It also looks into packages such as <code>.zip</code>, <code>.whl</code>, <code>.gem</code>, <code>.deb</code>, <code>.rpm</code>, <code>.AppImage</code>, <code>.msi</code> and <code>.dmg</code>. Many problems come with the setting that solves them.</p>
         </div>
         {{ code("crossbin check dist") }}
       </div>

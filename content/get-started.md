@@ -12,7 +12,7 @@ Put everything that you want to publish into one directory, and check it as a wh
 crossbin check dist
 ```
 
-Crossbin looks at all files for Windows, macOS and Linux in there, also inside packages. It never runs them, so one computer can check the files for all three systems. An error means that a file will not start on at least one of the systems that you support. Below it are the reason, the file and a hint, and often the setting for your compiler.
+Crossbin looks at all files for Windows, macOS and Linux in there, also inside packages such as `.zip`, `.whl`, `.rpm`, `.msi` and `.dmg`. It never runs them, so one computer can check the files for all three systems. An error means that a file will not start on at least one of the systems that you support. Below it are the reason, the file and a hint, and often the setting for your compiler.
 
 You decide how old these systems may be:
 
@@ -33,6 +33,8 @@ A new compiler or a new image in the CI can raise what your files need, without 
 The program needed glibc 2.28 before, and now it needs 2.34. It does not start any more on systems with an older one, such as Ubuntu 20.04 and Debian 11, which have 2.31. The page of the rule tells [which distribution has which glibc](/rules/linux-glibc-too-new/), and how to build for an older one.
 
 If you only want to support newer systems from now on, say so with `--min-glibc 2.34`.
+
+In November 2026, this happened to many projects at once: `ubuntu-latest` of GitHub became Ubuntu 26.04. Many programs that are built there do not only need a newer glibc, but also [a processor with AVX2](/rules/linux-cpu-too-new/).
 
 ## Check every build
 
